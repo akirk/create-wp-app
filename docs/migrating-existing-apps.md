@@ -148,11 +148,11 @@ Apps that intentionally require a committed lockfile for reproducible builds can
 Run the read-only app setup report for the correct site and app path:
 
 ```bash
-wp --url=https://example.org app doctor --app=my-app --setup
-wp --url=https://example.org app doctor --app=my-app --setup --format=json
+wp --url=https://example.org app doctor --app=my-app --inspect-setup
+wp --url=https://example.org app doctor --app=my-app --inspect-setup --format=json
 wp --url=https://example.org app doctor --app=my-app
 ```
 
-The app setup report checks the router, home template, app-level access, launcher entry, configured icon, and saved app/PWA rewrite rules. `info` rows explain effective settings; `warning` and `error` rows point to things to review. It does not change options, flush rules, render templates, or make HTTP requests. The existing report without `--setup` checks cross-app asset leaks and duplicate ids.
+The app setup report checks the router, home template, app-level access, launcher entry, configured icon, and saved app/PWA rewrite rules. `info` rows explain effective settings; `warning` and `error` rows point to things to review. It does not change options, flush rules, render templates, or make HTTP requests. The existing report without `--inspect-setup` checks cross-app asset leaks and duplicate ids.
 
 Finally load the app as the intended users, including signed out for public apps. Check its effective favicon, shared navigation, saved state, browser Back/Forward, and offline behavior. If a changed page still references old asset versions, inspect and clear only that app's stale server/page cache before drawing conclusions about the migration.
