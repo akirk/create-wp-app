@@ -288,7 +288,7 @@ class Scaffolder {
     }
 
     private function cleanup_setup_files( string $target_dir, bool $is_full_setup ): void {
-        foreach ( [ '.agents', '.codex', '.create-wp-app', '.github', 'docs', 'examples', 'scripts', 'skills', 'wizard' ] as $directory ) {
+        foreach ( [ '.agents', '.codex', '.create-wp-app', '.github', 'examples', 'scripts', 'skills', 'wizard' ] as $directory ) {
             $this->remove_directory( $this->path( $target_dir, $directory ) );
         }
 
