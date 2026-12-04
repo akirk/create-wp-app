@@ -6,3 +6,6 @@
 /examples         export-ignore
 /skills           export-ignore
 /wizard           export-ignore
+
+# Development guides stay in the source repository; README retains upstream links.
+/docs            export-ignore

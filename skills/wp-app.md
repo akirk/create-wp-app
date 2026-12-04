@@ -2,6 +2,12 @@
 
 Use these rules when creating or modifying a WpApp plugin scaffold.
 
+## Existing Apps and Documentation
+
+For an existing plugin, begin with the [create-wp-app conversion guide](https://github.com/akirk/create-wp-app/blob/main/docs/migrating-existing-apps.md) and [packaging guide](https://github.com/akirk/create-wp-app/blob/main/docs/packaging.md). `akirk/wp-app` is the runtime dependency; `create-project` does not convert an existing plugin in place. Preserve routes, access, saved data, and unrelated hooks instead of generating over a working app.
+
+Composer packages intentionally omit development guides and assistant rules. When local Markdown files are absent, consult the original [framework documentation](https://github.com/akirk/wp-app/blob/main/docs/README.md) and [scaffolder guides](https://github.com/akirk/create-wp-app/tree/main/docs), using the matching Git tag for release-specific behavior. Do not infer missing support from missing packaged documentation.
+
 ## Generated App Lifecycle
 
 - Read the generated files before modifying them.
