@@ -19,8 +19,10 @@ Keep the app URL and browser storage keys unless the conversion explicitly inclu
 From the existing plugin directory:
 
 ```bash
-composer require 'akirk/wp-app:^2.4'
+composer require akirk/wp-app
 ```
+
+Composer selects the latest stable release compatible with the project's requirements and writes a version constraint to `composer.json`.
 
 Keep the existing plugin header and add the framework to the plugin's entry point. This example preserves an existing **public** app at `/my-app/`:
 
