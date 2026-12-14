@@ -2,6 +2,22 @@
 
 Scaffold a WordPress plugin powered by [WpApp](https://github.com/akirk/wp-app).
 
+## Creating, Converting, or Running an App
+
+Use **create-wp-app** for development workflows: scaffolding a new plugin or [converting an existing plugin](https://github.com/akirk/create-wp-app/blob/main/docs/migrating-existing-apps.md). Use **akirk/wp-app** as the runtime dependency for routing, templates, shared navigation, access control, and offline support. An existing plugin should be adapted using the conversion guide; `composer create-project` is not an in-place migration command.
+
+See the [packaging guide](https://github.com/akirk/create-wp-app/blob/main/docs/packaging.md) for source ignore rules and a production-dependency distribution workflow.
+
+## Where to Find the Documentation
+
+The full development documentation lives in the original repositories:
+
+- [Conversion and packaging guides](https://github.com/akirk/create-wp-app/tree/main/docs)
+- [Scaffolder assistant rules](https://github.com/akirk/create-wp-app/blob/main/skills/wp-app.md)
+- [Runtime framework documentation](https://github.com/akirk/wp-app/blob/main/docs/README.md)
+
+Composer archives intentionally omit development-only directories such as `docs/`, `skills/`, `examples/`, `wizard/`, and `.github/`. Generated projects also remove setup files and replace this README with the app's README. Missing Markdown files in an installed package do not mean the documentation or the workflow is unavailable; follow the upstream links above. Links to `main` describe current development: use the matching Git tag when checking a particular release. On sites with multiple wp-app plugins, Settings > WP Apps shows which provider supplies the active runtime.
+
 ## Usage
 
 ```bash

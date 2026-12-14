@@ -1,0 +1,55 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "My App",
+    "description": "Preview My App with its wp-app runtime dependency.",
+    "author": "Your Name"
+  },
+  "landingPage": "/my-app/",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/example-owner/my-app",
+        "ref": "main",
+        "refType": "branch"
+      },
+      "options": {
+        "activate": false,
+        "targetFolderName": "my-app"
+      }
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/plugins/my-app/vendor"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/akirk/wp-app",
+        "ref": "main",
+        "refType": "branch"
+      },
+      "ifAlreadyInstalled": "overwrite",
+      "options": {
+        "activate": false,
+        "targetFolderName": "my-app/vendor/akirk/wp-app"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/plugins/my-app/vendor/autoload.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/akirk/create-wp-app/main/.create-wp-app/autoload-polyfill.php"
+      }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "my-app/my-app.php"
+    }
+  ]
+}

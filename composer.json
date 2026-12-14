@@ -20,7 +20,8 @@
             "/.github",
             "/examples",
             "/skills",
-            "/wizard"
+            "/wizard",
+            "/docs"
         ]
     },
     "scripts": {
